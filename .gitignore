@@ -1,0 +1,19 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors and tools
+.vscode/
+.idea/
+*.swp
+*~
+
+# Dependencies and logs (not used by this project, but never commit them)
+node_modules/
+*.log
+
+# Local leftovers
+*.zip
+*.tmp
+.env
