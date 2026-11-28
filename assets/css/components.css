@@ -1,0 +1,173 @@
+/* ==========================================================
+   components.css: reusable pieces (header, buttons, chips, cards...).
+   ========================================================== */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.site-header.is-scrolled { box-shadow: var(--shadow-sm); } /* added by nav.js after scrolling */
+.site-header__inner {
+  display: flex; align-items: center;
+  flex-wrap: wrap;                 /* only matters when JavaScript is off (see navigation section) */
+  column-gap: var(--space-2);
+  min-height: var(--header-height);
+}
+
+/* Brand: name in the display font plus a small ember dot, like a full stop */
+.brand {
+  display: inline-flex; margin-right: auto;   /* pushes everything else to the right */
+  font-family: var(--font-display); font-weight: 600; font-size: var(--text-lg);
+  color: var(--color-text); text-decoration: none;
+}
+.brand::after {
+  content: ""; align-self: flex-end; margin: 0 0 0.32em 0.12em;
+  width: 0.34em; height: 0.34em; border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  transition: transform var(--duration-base) ease;
+}
+.brand:hover::after { transform: scale(1.5); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0.6rem 1.4rem;      /* 44px = comfortable tap size */
+  font-weight: 600; text-decoration: none; cursor: pointer;
+  border: 2px solid transparent; border-radius: var(--radius-pill);
+  transition: transform var(--duration-fast) ease, background-color var(--duration-base) ease,
+              color var(--duration-base) ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--color-accent-strong); color: var(--color-on-accent); }
+.btn--primary:hover { filter: brightness(1.08); }
+.btn--secondary { border-color: var(--color-text); color: var(--color-text); background: transparent; }
+.btn--secondary:hover { background: var(--color-text); color: var(--color-bg); }
+.btn--ghost { color: var(--color-accent-strong); background: transparent; }
+.btn--ghost:hover { background: var(--color-surface); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Chip (for skills and tech tags) */
+.chip {
+  display: inline-block; padding: 0.25rem 0.8rem;
+  font-size: var(--text-sm); font-weight: 500;
+  color: var(--color-text); background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+}
+
+/* Card */
+.card {
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.card > * + * { margin-top: var(--space-1); }
+
+/* Icon link (icon + visible text for clarity) */
+.icon-link {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  min-height: 44px; font-weight: 500;
+}
+
+/* Round icon buttons in the header (theme toggle and menu button share one look) */
+.theme-toggle, .menu-toggle {
+  display: inline-grid; place-items: center; width: 44px; height: 44px;
+  background: transparent; color: var(--color-text); cursor: pointer;
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+}
+.theme-toggle:hover, .menu-toggle:hover { background: var(--color-border); }
+.theme-toggle svg { width: 22px; height: 22px; grid-area: 1 / 1; }
+/* Without JavaScript the button cannot work, so hide it (the "js" class is added in each page's <head>) */
+html:not(.js) .theme-toggle { display: none; }
+/* Show the moon in light mode (click to go dark) and the sun in dark mode */
+:root[data-theme="light"] .icon-sun, :root[data-theme="dark"] .icon-moon { display: none; }
+
+/* ==========================================================
+   Site navigation (header links and mobile menu)
+   Three situations:
+   1. JavaScript off: links show as a simple wrapped row under the brand.
+   2. Small screen + JavaScript: links live in a dropdown panel that the
+      menu button opens (nav.js adds/removes the "is-open" class).
+   3. Wide screen (56rem = 896px and up): links sit in a row beside the toggle.
+   ========================================================== */
+.site-nav { flex-basis: 100%; order: 3; }           /* situation 1: own row */
+html:not(.js) .site-nav { padding-bottom: var(--space-1); }
+.site-nav__list { display: flex; flex-wrap: wrap; column-gap: 0.25rem; list-style: none; padding: 0; }
+
+.nav-link {
+  position: relative; display: inline-flex; align-items: center;
+  min-height: 44px; padding-inline: 0.75rem;         /* 44px = comfortable tap size */
+  font-size: var(--text-sm); font-weight: 500;
+  color: var(--color-text-muted); text-decoration: none;
+  transition: color var(--duration-fast) ease;
+}
+.nav-link:hover, .nav-link[aria-current] { color: var(--color-text); }
+
+/* Marker under the link: an ember bar that slides in on hover and for the current section */
+.nav-link::after {
+  content: ""; position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.4rem; height: 2px;
+  background: var(--color-accent-strong);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--duration-base) ease;
+}
+.nav-link:hover::after, .nav-link[aria-current]::after { transform: scaleX(1); }
+
+/* Menu button: hidden unless we are on a small screen with JavaScript (below) */
+.menu-toggle { display: none; }
+.menu-toggle__bars { position: relative; grid-area: 1 / 1; width: 20px; height: 20px; }
+.menu-toggle__bars::before, .menu-toggle__bars::after {
+  content: ""; position: absolute; left: 2px; right: 2px; top: 50%; height: 2px; margin-top: -1px;
+  border-radius: 2px; background: currentColor;
+  transition: transform var(--duration-base) ease;
+}
+.menu-toggle__bars::before { transform: translateY(-4px); }
+.menu-toggle__bars::after  { transform: translateY(4px); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars::before { transform: rotate(45deg); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__bars::after  { transform: rotate(-45deg); }
+
+/* Wide screens: one row, links on the right next to the theme toggle */
+@media (min-width: 56rem) {
+  .site-nav { flex-basis: auto; order: 0; }
+}
+
+/* Small screens with JavaScript: dropdown panel under the header */
+@media (max-width: 55.99rem) {
+  .js .menu-toggle { display: inline-grid; }
+  .js .site-nav {
+    position: absolute; top: 100%; left: 0; right: 0; order: 0; flex-basis: auto;
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    /* Closed: invisible, and "visibility: hidden" also removes the links from keyboard Tab order */
+    opacity: 0; visibility: hidden; transform: translateY(-0.5rem);
+    transition: opacity var(--duration-fast) ease, transform var(--duration-base) ease,
+                visibility 0s linear var(--duration-base);
+  }
+  .js .site-nav.is-open {
+    opacity: 1; visibility: visible; transform: none;
+    transition: opacity var(--duration-fast) ease, transform var(--duration-base) ease, visibility 0s;
+  }
+  .js .site-nav__list { display: block; padding: var(--space-1) var(--space-3) var(--space-3); }
+  .js .site-nav li + li { border-top: 1px solid var(--color-border); }
+  .js .nav-link {
+    display: flex; min-height: 3.5rem; padding-inline: 0;
+    font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600;
+  }
+  .js .nav-link[aria-current] { color: var(--color-accent-strong); }
+  /* In the panel the marker is a small ember dot after the current link (echoes the brand dot) */
+  .js .nav-link::after {
+    position: static; width: 0.5rem; height: 0.5rem; margin-left: 0.6rem;
+    border-radius: var(--radius-pill); transform: scale(0);
+  }
+  .js .nav-link:hover::after { transform: scale(0); }
+  .js .nav-link[aria-current]::after { transform: scale(1); }
+}
+@media (min-width: 768px) and (max-width: 55.99rem) {
+  .js .site-nav__list { padding-inline: var(--space-6); }  /* line up with the page content */
+}
+
+/* Section heading */
+.section-heading { margin-bottom: var(--space-2); }
