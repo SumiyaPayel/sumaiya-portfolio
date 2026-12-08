@@ -1,0 +1,559 @@
+
+/* =========================================
+   SUMIYA PAYEL — RESPONSIVE STYLESHEET
+========================================= */
+
+/* TABLETS AND SMALL LAPTOPS */
+@media (max-width: 1024px) {
+
+    :root {
+        --section-spacing: 90px;
+    }
+
+    .navbar {
+        gap: 15px;
+    }
+
+    .nav-menu {
+        gap: 16px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+    .intro-section {
+        gap: 35px;
+    }
+
+    .intro-content h1 {
+        font-size: clamp(55px, 7vw, 75px);
+    }
+
+    .portrait-placeholder {
+        min-height: 380px;
+    }
+
+    .intro-visual {
+        min-height: 410px;
+    }
+
+    .about-grid {
+        gap: 40px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .skill-card-wide {
+        grid-column: span 2;
+    }
+
+    .experience-item {
+        grid-template-columns: 120px 1fr;
+        gap: 25px;
+    }
+}
+
+/* TABLETS */
+@media (max-width: 850px) {
+
+    :root {
+        --section-spacing: 80px;
+    }
+
+    .navbar {
+        min-height: 72px;
+    }
+
+    .menu-toggle {
+        display: flex;
+        margin-left: auto;
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: -5.55%;
+        right: -5.55%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 15px 6% 22px;
+        background: var(--background);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 15px 25px rgba(37, 35, 31, 0.06);
+    }
+
+    .nav-menu.open {
+        display: flex;
+    }
+
+    .nav-link {
+        display: block;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-contact {
+        display: inline-block;
+        width: fit-content;
+        margin-top: 12px;
+        padding: 10px 15px;
+        border: 1px solid var(--border);
+    }
+
+    .intro-section {
+        min-height: auto;
+        padding-top: 75px;
+        padding-bottom: 100px;
+        gap: 25px;
+    }
+
+    .intro-content h1 {
+        font-size: clamp(48px, 7vw, 68px);
+        letter-spacing: -2.5px;
+    }
+
+    .intro-description {
+        font-size: 14px;
+    }
+
+    .intro-visual {
+        min-height: 340px;
+    }
+
+    .portrait-placeholder {
+        min-height: 340px;
+    }
+
+    .portrait-initials {
+        font-size: 75px;
+    }
+
+    .decoration-one {
+        width: 60px;
+        height: 60px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .about-main {
+        max-width: 100%;
+    }
+
+    .about-details {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .detail-card {
+        padding: 18px;
+    }
+
+    .detail-card h3 {
+        font-size: 17px;
+    }
+
+    .experience-item {
+        grid-template-columns: 110px 1fr;
+        gap: 20px;
+    }
+
+    .project-visual {
+        min-height: 220px;
+        padding: 20px;
+    }
+
+    .project-info {
+        padding: 22px;
+    }
+
+    .footer-content {
+        grid-template-columns: auto 1fr;
+    }
+
+    .back-to-top {
+        grid-column: 1 / -1;
+    }
+}
+
+/* MOBILE PHONES */
+@media (max-width: 680px) {
+
+    :root {
+        --section-spacing: 70px;
+    }
+
+    body {
+        font-size: 14px;
+    }
+
+    .container {
+        width: 88%;
+    }
+
+    .navbar {
+        min-height: 68px;
+    }
+
+    .brand-mark {
+        width: 36px;
+        height: 36px;
+        font-size: 15px;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+
+    .menu-toggle {
+        width: 38px;
+        height: 38px;
+    }
+
+    .nav-menu {
+        left: -6.82%;
+        right: -6.82%;
+        padding-inline: 6%;
+    }
+
+    .section-heading {
+        margin-bottom: 35px;
+    }
+
+    .section-heading h2 {
+        font-size: clamp(36px, 9vw, 47px);
+        letter-spacing: -1px;
+    }
+
+    .section-number {
+        font-size: 10px;
+    }
+
+    .section-description {
+        font-size: 13px;
+    }
+
+    /* INTRODUCTION */
+
+    .intro-section {
+        grid-template-columns: 1fr;
+        gap: 38px;
+        padding-top: 65px;
+        padding-bottom: 95px;
+    }
+
+    .intro-content {
+        order: 1;
+    }
+
+    .intro-visual {
+        order: 2;
+        min-height: 330px;
+        width: 100%;
+    }
+
+    .portrait-placeholder {
+        width: 100%;
+        max-width: 340px;
+        min-height: 330px;
+    }
+
+    .portrait-initials {
+        font-size: 80px;
+    }
+
+    .intro-content h1 {
+        font-size: clamp(47px, 12vw, 65px);
+        letter-spacing: -2.5px;
+    }
+
+    .eyebrow {
+        max-width: 100%;
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .intro-role {
+        font-size: 17px;
+    }
+
+    .intro-description {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .intro-actions {
+        align-items: flex-start;
+        gap: 17px;
+    }
+
+    .button {
+        min-height: 47px;
+        padding: 11px 16px;
+        font-size: 11px;
+    }
+
+    .text-link {
+        font-size: 11px;
+    }
+
+    .intro-meta {
+        gap: 8px;
+        margin-top: 28px;
+        font-size: 9px;
+    }
+
+    .intro-bottom {
+        bottom: 28px;
+        font-size: 8px;
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+        gap: 25px;
+    }
+
+    .about-main .about-lead {
+        font-size: 25px;
+    }
+
+    .about-main p {
+        font-size: 13px;
+    }
+
+    .about-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .detail-card {
+        padding: 20px;
+    }
+
+    /* SKILLS */
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 30px;
+    }
+
+    .skill-card {
+        min-height: auto;
+        padding: 24px;
+    }
+
+    .skill-card-wide {
+        grid-column: auto;
+    }
+
+    .skill-card h3 {
+        font-size: 19px;
+    }
+
+    .skill-tags span {
+        font-size: 10px;
+    }
+
+    /* EXPERIENCE */
+
+    .experience-timeline {
+        margin-top: 35px;
+        margin-left: 4px;
+    }
+
+    .experience-item {
+        grid-template-columns: 1fr;
+        gap: 9px;
+        padding: 0 0 38px 27px;
+    }
+
+    .timeline-marker {
+        left: 0;
+    }
+
+    .experience-date {
+        font-size: 10px;
+    }
+
+    .experience-content h3 {
+        font-size: 22px;
+    }
+
+    .experience-content h4 {
+        font-size: 12px;
+    }
+
+    .experience-content p {
+        font-size: 12px;
+    }
+
+    .featured-experience .experience-content {
+        padding: 19px;
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-top: 30px;
+    }
+
+    .project-visual {
+        min-height: 220px;
+    }
+
+    .project-info {
+        padding: 23px;
+    }
+
+    .project-info h3 {
+        font-size: 25px;
+    }
+
+    .project-info > p {
+        font-size: 12px;
+    }
+
+    /* EDUCATION */
+
+    .education-item {
+        grid-template-columns: 75px 1fr;
+        gap: 17px;
+        padding: 22px 0;
+    }
+
+    .education-year {
+        font-size: 20px;
+    }
+
+    .education-details h3 {
+        font-size: 18px;
+    }
+
+    .education-details p {
+        font-size: 12px;
+    }
+
+    /* COMMUNITY */
+
+    .community-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .community-card {
+        min-height: 115px;
+        padding: 22px;
+    }
+
+    .community-card h3 {
+        font-size: 18px;
+    }
+
+    .language-note {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 30px;
+    }
+
+    .language-note p {
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    /* CONTACT */
+
+    .contact-section {
+        padding-block: 75px;
+    }
+
+    .contact-content h2 {
+        font-size: clamp(38px, 10vw, 50px);
+    }
+
+    .contact-content > p {
+        font-size: 13px;
+    }
+
+    .social-links {
+        gap: 20px;
+    }
+
+    /* FOOTER */
+
+    .footer-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .copyright {
+        width: 100%;
+    }
+}
+
+/* VERY SMALL PHONES */
+@media (max-width: 380px) {
+
+    .container {
+        width: 90%;
+    }
+
+    .brand-name {
+        font-size: 14px;
+    }
+
+    .intro-content h1 {
+        font-size: 43px;
+    }
+
+    .intro-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .intro-actions .button {
+        width: 100%;
+    }
+
+    .intro-meta {
+        font-size: 8px;
+    }
+
+    .portrait-placeholder {
+        min-height: 290px;
+    }
+
+    .education-item {
+        grid-template-columns: 60px 1fr;
+        gap: 12px;
+    }
+
+    .translation-preview {
+        gap: 7px;
+    }
+
+    .translation-box {
+        padding: 9px;
+    }
+
+    .translation-box strong {
+        font-size: 11px;
+    }
+}
